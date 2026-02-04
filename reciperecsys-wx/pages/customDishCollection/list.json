@@ -1,0 +1,7 @@
+{
+  "navigationBarBackgroundColor": "#4E8531",
+  "navigationBarTextStyle": "white",
+  "navigationBarTitleText": "自选菜收藏",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

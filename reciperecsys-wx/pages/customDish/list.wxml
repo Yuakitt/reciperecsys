@@ -1,0 +1,129 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <text class="search-icon">🔍</text>
+      <input type="text" placeholder="搜索自选菜..." bindinput="onSearchInput" value="{{searchKeyword}}" />
+    </view>
+    <view class="filter-btn" bindtap="showFilterModal">
+      <text class="filter-icon">🎛️</text>
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <view class="category-tabs">
+    <scroll-view scroll-x="true" class="category-scroll">
+      <view class="category-item {{currentCategory === '' ? 'active' : ''}}" bindtap="selectCategory" data-category="">
+        全部
+      </view>
+      <view class="category-item {{currentCategory === 'hot' ? 'active' : ''}}" bindtap="selectCategory" data-category="hot">
+        热门
+      </view>
+      <view class="category-item {{currentCategory === 'new' ? 'active' : ''}}" bindtap="selectCategory" data-category="new">
+        最新
+      </view>
+      <view class="category-item {{currentCategory === 'lowcal' ? 'active' : ''}}" bindtap="selectCategory" data-category="lowcal">
+        低卡
+      </view>
+      <view class="category-item {{currentCategory === 'cheap' ? 'active' : ''}}" bindtap="selectCategory" data-category="cheap">
+        实惠
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 菜品列表 -->
+  <view class="dish-list">
+    <block wx:for="{{dishList}}" wx:key="id">
+      <view class="dish-card" bindtap="viewDetail" data-id="{{item.id}}">
+        <image class="dish-image" mode="aspectFill" src="{{baseUrl+item.dishPhoto}}"></image>
+        <view class="dish-info">
+          <view class="dish-name">{{item.dishName}}</view>
+          <view class="dish-desc">
+            <text class="desc-item">{{item.dishWeight}}g</text>
+            <text class="desc-divider">|</text>
+            <text class="desc-item">{{item.dishCalories}}卡</text>
+          </view>
+          <view class="dish-meta">
+            <view class="dish-price">¥{{item.dishPrice}}</view>
+            <view class="dish-stats">
+              <text class="stat-item">❤️ {{item.collectionNumber || 0}}</text>
+              <text class="stat-item">👁️ {{item.clickNumber || 0}}</text>
+            </view>
+          </view>
+          <view class="dish-actions">
+            <view class="btn-collect" catchtap="collectDish" data-id="{{item.id}}" data-index="{{index}}">
+              <text class="icon">{{item.isCollected ? '❤️' : '🤍'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{dishList.length === 0 && !loading}}">
+    <image class="empty-image" src="/static/empty.png" mode="aspectFit"></image>
+    <text class="empty-text">暂无自选菜数据</text>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore && dishList.length > 0}}">
+    <text class="load-text">{{loading ? '加载中...' : '上拉加载更多'}}</text>
+  </view>
+
+  <!-- 没有更多 -->
+  <view class="no-more" wx:if="{{!hasMore && dishList.length > 0}}">
+    <text class="no-more-text">没有更多了</text>
+  </view>
+</view>
+
+<!-- 筛选弹窗 -->
+<view class="filter-modal {{showFilter ? 'show' : ''}}" catchtap="hideFilterModal">
+  <view class="filter-content" catchtap="stopPropagation">
+    <view class="filter-header">
+      <text class="filter-title">筛选条件</text>
+      <text class="filter-reset" bindtap="resetFilter">重置</text>
+    </view>
+    
+    <view class="filter-section">
+      <view class="filter-label">价格范围</view>
+      <view class="filter-options">
+        <view class="filter-option {{priceRange === '' ? 'active' : ''}}" bindtap="selectPriceRange" data-range="">
+          不限
+        </view>
+        <view class="filter-option {{priceRange === '0-5' ? 'active' : ''}}" bindtap="selectPriceRange" data-range="0-5">
+          ¥0-5
+        </view>
+        <view class="filter-option {{priceRange === '5-10' ? 'active' : ''}}" bindtap="selectPriceRange" data-range="5-10">
+          ¥5-10
+        </view>
+        <view class="filter-option {{priceRange === '10-20' ? 'active' : ''}}" bindtap="selectPriceRange" data-range="10-20">
+          ¥10+
+        </view>
+      </view>
+    </view>
+
+    <view class="filter-section">
+      <view class="filter-label">热量范围</view>
+      <view class="filter-options">
+        <view class="filter-option {{calorieRange === '' ? 'active' : ''}}" bindtap="selectCalorieRange" data-range="">
+          不限
+        </view>
+        <view class="filter-option {{calorieRange === '0-200' ? 'active' : ''}}" bindtap="selectCalorieRange" data-range="0-200">
+          0-200卡
+        </view>
+        <view class="filter-option {{calorieRange === '200-400' ? 'active' : ''}}" bindtap="selectCalorieRange" data-range="200-400">
+          200-400卡
+        </view>
+        <view class="filter-option {{calorieRange === '400-600' ? 'active' : ''}}" bindtap="selectCalorieRange" data-range="400-600">
+          400+卡
+        </view>
+      </view>
+    </view>
+
+    <view class="filter-footer">
+      <view class="btn-cancel" bindtap="hideFilterModal">取消</view>
+      <view class="btn-confirm" bindtap="applyFilter">确定</view>
+    </view>
+  </view>
+</view>

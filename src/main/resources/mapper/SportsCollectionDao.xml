@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.SportsCollectionDao">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        a.id as id
+        ,a.sports_id as sportsId
+        ,a.users_id as usersId
+        ,a.sports_collection_types as sportsCollectionTypes
+        ,a.insert_time as insertTime
+        ,a.create_time as createTime
+    </sql>
+    <select id="selectListView" parameterType="map" resultType="com.entity.view.SportsCollectionView" >
+        SELECT
+        <include refid="Base_Column_List" />
+        <!-- 级联表的字段 -->
+        ,users.users_name as usersName
+        ,users.users_photo as usersPhoto
+        ,users.users_id_number as usersIdNumber
+        ,users.users_phone as usersPhone
+        ,users.users_email as usersEmail
+        ,users.users_delete as usersDelete
+        ,sports.sports_name as sportsName
+        ,sports.sports_photo as sportsPhoto
+        ,sports.sports_types as sportsTypes
+        ,sports.sports_video as sportsVideo
+        ,sports.sports_num as sportsNum
+        ,sports.zan_number as zanNumber
+        ,sports.cai_number as caiNumber
+        ,sports.sports_content as sportsContent
+        ,sports.sports_delete as sportsDelete
+
+        FROM sports_collection  a
+        left JOIN users users ON a.users_id = users.id
+        left JOIN sports sports ON a.sports_id = sports.id
+
+        <where>
+            <if test="params.ids != null">
+                and a.id in
+                <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                #{item}
+                </foreach>
+            </if>
+            <if test="params.sportsId != null and params.sportsId != ''">
+                and (
+                    a.sports_id = #{params.sportsId}
+                )
+            </if>
+            <if test="params.usersId != null and params.usersId != ''">
+                and (
+                    a.users_id = #{params.usersId}
+                )
+            </if>
+            <if test="params.sportsCollectionTypes != null and params.sportsCollectionTypes != ''">
+                and a.sports_collection_types = #{params.sportsCollectionTypes}
+            </if>
+            <if test=" params.insertTimeStart != '' and params.insertTimeStart != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.insert_time) >= UNIX_TIMESTAMP(#{params.insertTimeStart}) ]]>
+            </if>
+            <if test=" params.insertTimeEnd != '' and params.insertTimeEnd != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.insert_time) <= UNIX_TIMESTAMP(#{params.insertTimeEnd}) ]]>
+            </if>
+
+                <!-- 判断用户的id不为空 -->
+            <if test=" params.usersIdNotNull != '' and params.usersIdNotNull != null and params.usersIdNotNull != 'null' ">
+                and a.users_id IS NOT NULL
+            </if>
+            <if test=" params.usersName != '' and params.usersName != null and params.usersName != 'null' ">
+                and users.users_name like CONCAT('%',#{params.usersName},'%')
+            </if>
+            <if test=" params.usersIdNumber != '' and params.usersIdNumber != null and params.usersIdNumber != 'null' ">
+                and users.users_id_number like CONCAT('%',#{params.usersIdNumber},'%')
+            </if>
+            <if test=" params.usersPhone != '' and params.usersPhone != null and params.usersPhone != 'null' ">
+                and users.users_phone like CONCAT('%',#{params.usersPhone},'%')
+            </if>
+            <if test=" params.usersEmail != '' and params.usersEmail != null and params.usersEmail != 'null' ">
+                and users.users_email like CONCAT('%',#{params.usersEmail},'%')
+            </if>
+            <if test="params.usersDeleteStart != null  and params.usersDeleteStart != '' ">
+                <![CDATA[  and users.users_delete >= #{params.usersDeleteStart}   ]]>
+            </if>
+            <if test="params.usersDeleteEnd != null  and params.usersDeleteEnd != '' ">
+                <![CDATA[  and users.users_delete <= #{params.usersDeleteEnd}   ]]>
+            </if>
+            <if test="params.usersDelete != null  and params.usersDelete != '' ">
+                and users.users_delete = #{params.usersDelete}
+            </if>
+                <!-- 判断运动教程的id不为空 -->
+            <if test=" params.sportsIdNotNull != '' and params.sportsIdNotNull != null and params.sportsIdNotNull != 'null' ">
+                and a.sports_id IS NOT NULL
+            </if>
+            <if test=" params.sportsName != '' and params.sportsName != null and params.sportsName != 'null' ">
+                and sports.sports_name like CONCAT('%',#{params.sportsName},'%')
+            </if>
+            <if test="params.sportsTypes != null  and params.sportsTypes != ''">
+                and sports.sports_types = #{params.sportsTypes}
+            </if>
+
+            <if test=" params.sportsVideo != '' and params.sportsVideo != null and params.sportsVideo != 'null' ">
+                and sports.sports_video like CONCAT('%',#{params.sportsVideo},'%')
+            </if>
+            <if test="params.sportsNumStart != null  and params.sportsNumStart != '' ">
+                <![CDATA[  and sports.sports_num >= #{params.sportsNumStart}   ]]>
+            </if>
+            <if test="params.sportsNumEnd != null  and params.sportsNumEnd != '' ">
+                <![CDATA[  and sports.sports_num <= #{params.sportsNumEnd}   ]]>
+            </if>
+            <if test="params.sportsNum != null  and params.sportsNum != '' ">
+                and sports.sports_num = #{params.sportsNum}
+            </if>
+            <if test="params.zanNumberStart != null  and params.zanNumberStart != '' ">
+                <![CDATA[  and sports.zan_number >= #{params.zanNumberStart}   ]]>
+            </if>
+            <if test="params.zanNumberEnd != null  and params.zanNumberEnd != '' ">
+                <![CDATA[  and sports.zan_number <= #{params.zanNumberEnd}   ]]>
+            </if>
+            <if test="params.zanNumber != null  and params.zanNumber != '' ">
+                and sports.zan_number = #{params.zanNumber}
+            </if>
+            <if test="params.caiNumberStart != null  and params.caiNumberStart != '' ">
+                <![CDATA[  and sports.cai_number >= #{params.caiNumberStart}   ]]>
+            </if>
+            <if test="params.caiNumberEnd != null  and params.caiNumberEnd != '' ">
+                <![CDATA[  and sports.cai_number <= #{params.caiNumberEnd}   ]]>
+            </if>
+            <if test="params.caiNumber != null  and params.caiNumber != '' ">
+                and sports.cai_number = #{params.caiNumber}
+            </if>
+            <if test=" params.sportsContent != '' and params.sportsContent != null and params.sportsContent != 'null' ">
+                and sports.sports_content like CONCAT('%',#{params.sportsContent},'%')
+            </if>
+            <if test="params.sportsDeleteStart != null  and params.sportsDeleteStart != '' ">
+                <![CDATA[  and sports.sports_delete >= #{params.sportsDeleteStart}   ]]>
+            </if>
+            <if test="params.sportsDeleteEnd != null  and params.sportsDeleteEnd != '' ">
+                <![CDATA[  and sports.sports_delete <= #{params.sportsDeleteEnd}   ]]>
+            </if>
+            <if test="params.sportsDelete != null  and params.sportsDelete != '' ">
+                and sports.sports_delete = #{params.sportsDelete}
+            </if>
+            <if test=" params.insertTimeStart != '' and params.insertTimeStart != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(sports.insert_time) >= UNIX_TIMESTAMP(#{params.insertTimeStart}) ]]>
+            </if>
+            <if test=" params.insertTimeEnd != '' and params.insertTimeEnd != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(sports.insert_time) <= UNIX_TIMESTAMP(#{params.insertTimeEnd}) ]]>
+            </if>
+        </where>
+        order by a.${params.sort} ${params.order}
+    </select>
+
+</mapper>

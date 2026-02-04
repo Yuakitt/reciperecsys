@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.CustomDishCollectionDao">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, dish_id, users_id, insert_time, create_time
+    </sql>
+
+    <!-- 查询收藏列表（包含菜品详细信息） -->
+    <select id="selectCollectionListWithDishInfo" resultType="map">
+        SELECT 
+            c.id,
+            c.dish_id as dishId,
+            c.users_id as usersId,
+            c.insert_time as addTime,
+            d.dish_name as dishName,
+            d.dish_photo as dishPhoto,
+            d.dish_calories as dishCalories,
+            d.dish_weight as dishWeight,
+            d.dish_price as dishPrice
+        FROM custom_dish_collection c
+        LEFT JOIN custom_dish_recipe d ON c.dish_id = d.id
+        WHERE c.users_id = #{usersId}
+        ORDER BY c.insert_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 查询收藏总数 -->
+    <select id="selectCollectionCount" resultType="int">
+        SELECT COUNT(*)
+        FROM custom_dish_collection
+        WHERE users_id = #{usersId}
+    </select>
+
+</mapper>

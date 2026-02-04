@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="header">
+    <text class="title">我的自选菜收藏</text>
+  </view>
+
+  <view class="collection-list" wx:if="{{collectionList.length > 0}}">
+    <view class="collection-item" wx:for="{{collectionList}}" wx:key="id" bindtap="viewDetail" data-dishid="{{item.dishId}}">
+      <image class="dish-image" src="{{baseUrl}}{{item.dishPhoto}}" mode="aspectFill"></image>
+      <view class="dish-info">
+        <view class="dish-name">{{item.dishName}}</view>
+        <view class="dish-details">
+          <text class="detail-item">热量: {{item.dishCalories}}千卡</text>
+          <text class="detail-item">重量: {{item.dishWeight}}g</text>
+        </view>
+        <view class="dish-price">
+          <text class="price">¥{{item.dishPrice}}</text>
+          <text class="cost-performance" wx:if="{{item.costPerformance}}">性价比: {{item.costPerformance}}g/元</text>
+        </view>
+        <view class="collection-time">收藏时间: {{item.addTime}}</view>
+      </view>
+      <view class="action-btn" catchtap="cancelCollect" data-id="{{item.id}}" data-name="{{item.dishName}}">
+        <text class="cuIcon-delete"></text>
+        <text>取消收藏</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{collectionList.length === 0 && !loading}}">
+    <image class="empty-image" src="/static/empty.png" mode="aspectFit"></image>
+    <text class="empty-text">还没有收藏任何自选菜</text>
+    <view class="empty-btn" bindtap="goToBrowse">
+      <text>去逛逛</text>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="no-more" wx:if="{{!hasMore && collectionList.length > 0}}">
+    <text>没有更多了</text>
+  </view>
+</view>

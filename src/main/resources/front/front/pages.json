@@ -1,0 +1,483 @@
+{
+	"pages": [{
+		"path": "pages/login/login",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "登录"
+		}
+	},{
+		"path": "pages/register/register",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "注册"
+		}
+	},{
+		"path": "pages/forget/forget",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "忘记密码"
+		}
+		},
+		{
+		"path": "pages/changepassword/changepassword",
+		"style": {
+		"navigationBarBackgroundColor": "#FFB296",
+		"navigationBarTextStyle": "white",
+		"navigationBarTitleText": "修改密码"
+			}
+		},
+		{
+		"path": "pages/center/center",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的"
+		}
+	},{
+		"path": "pages/user-info/userinfo",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "用户信息"
+		}
+	}
+
+       ,{
+		"path": "pages/forum/forum-index",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "全部发帖"
+		}
+	},{
+		"path": "pages/forum/forum-detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "发帖详情"
+		}
+	},{
+		"path": "pages/forum/forum-my",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的发帖"
+		}
+	},{
+		"path": "pages/forum/forum-add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "发贴(修改/新增)"
+		}
+	}
+	,{
+		"path": "pages/usershealthdata/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "体检记录展示"
+		}
+	},{
+		"path": "pages/usershealthdata/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的体检记录"
+		}
+	},{
+		"path": "pages/usershealthdata/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "体检记录添加/修改"
+		}
+	},{
+		"path": "pages/usershealthdata/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "体检记录详情"
+		}
+	}
+	,{
+		"path": "pages/healthtips/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康贴士展示"
+		}
+	},{
+		"path": "pages/healthtips/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的健康贴士"
+		}
+	},{
+		"path": "pages/healthtips/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康贴士添加/修改"
+		}
+	},{
+		"path": "pages/healthtips/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康贴士详情"
+		}
+	}
+	,{
+		"path": "pages/dailyplan/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "每日计划展示"
+		}
+	},{
+		"path": "pages/dailyplan/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的每日计划"
+		}
+	},{
+		"path": "pages/dailyplan/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "每日计划添加/修改"
+		}
+	},{
+		"path": "pages/dailyplan/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "每日计划详情"
+		}
+	}
+	,{
+		"path": "pages/recipe/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康食谱展示"
+		}
+	},{
+		"path": "pages/recipe/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的健康食谱"
+		}
+	},{
+		"path": "pages/recipe/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康食谱添加/修改"
+		}
+	},{
+		"path": "pages/recipe/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康食谱详情"
+		}
+	}
+	,{
+		"path": "pages/recipeCollection/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康食谱收藏展示"
+		}
+	},{
+		"path": "pages/recipeCollection/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的健康食谱收藏"
+		}
+	},{
+		"path": "pages/recipeCollection/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康食谱收藏添加/修改"
+		}
+	},{
+		"path": "pages/recipeCollection/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康食谱收藏详情"
+		}
+	}
+	,{
+		"path": "pages/recipeComment/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康食谱留言展示"
+		}
+	},{
+		"path": "pages/recipeComment/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的健康食谱留言"
+		}
+	},{
+		"path": "pages/recipeComment/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康食谱留言添加/修改"
+		}
+	},{
+		"path": "pages/recipeComment/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "健康食谱留言详情"
+		}
+	}
+	,{
+		"path": "pages/news/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "公告信息展示"
+		}
+	},{
+		"path": "pages/news/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的公告信息"
+		}
+	},{
+		"path": "pages/news/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "公告信息添加/修改"
+		}
+	},{
+		"path": "pages/news/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "公告信息详情"
+		}
+	}
+	,{
+		"path": "pages/medicine/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "药品信息展示"
+		}
+	},{
+		"path": "pages/medicine/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的药品信息"
+		}
+	},{
+		"path": "pages/medicine/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "药品信息添加/修改"
+		}
+	},{
+		"path": "pages/medicine/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "药品信息详情"
+		}
+	}
+	,{
+		"path": "pages/users/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "用户展示"
+		}
+	},{
+		"path": "pages/users/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的用户"
+		}
+	},{
+		"path": "pages/users/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "用户添加/修改"
+		}
+	},{
+		"path": "pages/users/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "用户详情"
+		}
+	}
+	,{
+		"path": "pages/sports/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "运动教程展示"
+		}
+	},{
+		"path": "pages/sports/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的运动教程"
+		}
+	},{
+		"path": "pages/sports/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "运动教程添加/修改"
+		}
+	},{
+		"path": "pages/sports/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "运动教程详情"
+		}
+	}
+	,{
+		"path": "pages/sportsCollection/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "运动教程收藏展示"
+		}
+	},{
+		"path": "pages/sportsCollection/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的运动教程收藏"
+		}
+	},{
+		"path": "pages/sportsCollection/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "运动教程收藏添加/修改"
+		}
+	},{
+		"path": "pages/sportsCollection/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "运动教程收藏详情"
+		}
+	}
+	,{
+		"path": "pages/sportsComment/list",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "运动教程留言展示"
+		}
+	},{
+		"path": "pages/sportsComment/list2",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "我的运动教程留言"
+		}
+	},{
+		"path": "pages/sportsComment/add-or-update",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "运动教程留言添加/修改"
+		}
+	},{
+		"path": "pages/sportsComment/detail",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "运动教程留言详情"
+		}
+	}
+			,{
+		"path": "pages/index/index",
+		"style": {
+			"navigationBarBackgroundColor": "#FFB296",
+			"navigationBarTextStyle": "white",
+			"navigationBarTitleText": "菜品识别小程序首页"
+		}
+	}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "菜品识别小程序",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"tabBar": {
+		"color": "#FFFFFF",
+		"selectedColor": "#fff",
+		"borderStyle": "black",
+		"backgroundColor": "#5FAED0",
+		"list": [{
+				"pagePath": "pages/index/index",
+				"iconPath": "static/tabs/index.png",
+				"selectedIconPath": "static/tabs/index1.png",
+				"text": "首页"
+			}
+			,{
+				"pagePath": "pages/recipe/list",
+				"iconPath": "static/tabs/type.png",
+				"selectedIconPath": "static/tabs/type1.png",
+				"text": "健康食谱"
+			}
+			,{
+				"pagePath": "pages/sports/list",
+				"iconPath": "static/tabs/type.png",
+				"selectedIconPath": "static/tabs/type1.png",
+				"text": "运动教程"
+			}
+			,{
+			 	"pagePath": "pages/forum/forum-index",
+				"iconPath": "static/tabs/order.png",
+			 	"selectedIconPath": "static/tabs/order1.png",
+				"text": "论坛"
+			}
+			,{
+				"pagePath": "pages/center/center",
+				"iconPath": "static/tabs/mine.png",
+				"selectedIconPath": "static/tabs/mine1.png",
+				"text": "我的"
+			}
+		]
+	}
+	// "permission": {
+	// 	"scope.userLocation": {
+	// 		"desc": ""
+	// 	}
+	// },
+	// "requiredPrivateInfos": ["getLocation", "chooseLocation"]
+}

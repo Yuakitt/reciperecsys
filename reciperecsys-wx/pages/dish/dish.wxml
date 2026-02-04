@@ -1,0 +1,31 @@
+<!--pages/dish/dish.wxml-->
+<view class="container">
+  <view class="title">菜品识别</view>
+  
+  <!-- 图片上传区域 -->
+  <view class="upload-section">
+    <button class="upload-btn" bindtap="chooseImage">上传图片</button>
+    <view wx:if="{{imagePath}}" class="image-preview">
+      <image src="{{imagePath}}" mode="aspectFit"></image>
+    </view>
+  </view>
+  
+  <!-- 结果展示区域 -->
+  <view wx:if="{{results.length > 0}}" class="result-section">
+    <view class="result-title">识别结果</view>
+    <view class="result-list">
+      <view wx:for="{{results}}" wx:key="index" class="result-item">
+        <view class="dish-name">{{item.name}}</view>
+        <view class="dish-info">
+          <text class="probability">概率: {{item.probability_percent}}%</text>
+          <text class="calorie" wx:if="{{item.has_calorie}}">卡路里: {{item.calorie}} kcal</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 加载提示 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>正在识别...</text>
+  </view>
+</view>

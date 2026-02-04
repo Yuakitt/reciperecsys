@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "自选餐食谱",
+  "navigationBarBackgroundColor": "#4E8531",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f5f7fa",
+  "onReachBottomDistance": 50
+}

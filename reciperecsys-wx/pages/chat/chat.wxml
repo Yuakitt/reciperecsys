@@ -1,0 +1,91 @@
+<!-- pages/chat/chat.wxml -->
+<view class="container">
+  <!-- 聊天消息列表 -->
+  <scroll-view scroll-y="true" class="chat-list" scroll-top="{{scrollTop}}" scroll-with-animation bindscrolltoupper="loadPreviousPage">
+    <!-- 欢迎提示 -->
+    <view wx:if="{{messages.length === 0}}" class="welcome-tip">
+      <image src="../../static/center/kefu.png" class="welcome-avatar"></image>
+      <view class="welcome-text">你好！我是智能营养助手，可以帮你：</view>
+      <view class="welcome-list">
+        <view class="welcome-item">📷 拍照识别菜品营养</view>
+        <view class="welcome-item">💬 解答饮食搭配问题</view>
+        <view class="welcome-item">📊 记录每日饮食档案</view>
+      </view>
+    </view>
+    
+    <view wx:for="{{messages}}" wx:key="id">
+      <view wx:if="{{item.isreply==0}}" class="message-item right">
+        <image class="avatar" src="{{item.zhaopian && item.zhaopian.length > 0 ? baseUrl+item.zhaopian : userAvatar}}"></image>
+        <view class="content-container">
+          <view class="bubble">{{item.ask}}</view>
+          <view class="time">{{item.addtime}}</view>
+        </view>
+      </view>
+
+      <view wx:else class="message-item left">
+        <image class="avatar" src="../../static/center/kefu.png"></image>
+        <view class="content-container">
+          <view class="bubble">{{item.ask}}</view>
+          <view class="time">{{item.addtime}}</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 菜品识别结果弹窗 -->
+  <view wx:if="{{showDishResult}}" class="dish-modal">
+    <view class="dish-modal-content">
+      <view class="dish-modal-header">
+        <text class="dish-modal-title">🍽️ 菜品识别</text>
+        <view class="dish-modal-close" bindtap="closeDishResult">×</view>
+      </view>
+      
+      <scroll-view scroll-y class="dish-modal-body">
+        <view class="dish-image-preview" wx:if="{{dishImagePath}}">
+          <image src="{{dishImagePath}}" mode="aspectFit"></image>
+        </view>
+        
+        <view wx:if="{{dishLoading}}" class="dish-loading">
+          <view class="loading-spinner"></view>
+          <text>正在识别分析中...</text>
+        </view>
+        
+        <!-- 识别结果 -->
+        <view wx:if="{{dishResults.length > 0}}" class="dish-result-list">
+          <view class="dish-result-title">📋 识别结果 <text class="edit-hint">(点击可修改)</text></view>
+          <view wx:for="{{dishResults}}" wx:key="index" class="dish-result-item" bindtap="editDishName" data-index="{{index}}">
+            <view class="dish-name">{{item.name}}</view>
+            <view class="dish-info">
+              <text class="probability">置信度: {{item.probability_percent}}%</text>
+              <text class="calorie" wx:if="{{item.calorie}}">约{{item.calorie}}卡</text>
+            </view>
+          </view>
+          <!-- 手动添加菜品 -->
+          <view class="add-dish-btn" bindtap="addDishManually">+ 添加其他菜品</view>
+        </view>
+        
+        <!-- AI营养分析 -->
+        <view wx:if="{{aiAnalysis}}" class="ai-analysis">
+          <view class="ai-analysis-title">🤖 AI营养分析</view>
+          <view class="ai-analysis-content">{{aiAnalysis}}</view>
+        </view>
+      </scroll-view>
+      
+      <!-- 底部按钮 -->
+      <view class="dish-modal-footer">
+        <button class="btn-reanalyze" bindtap="reAnalyze">{{aiAnalysis ? '重新分析' : '开始分析'}}</button>
+        <button class="btn-save" wx:if="{{aiAnalysis}}" bindtap="saveToRecord">保存到档案</button>
+        <button class="btn-close" bindtap="closeDishResult">{{aiAnalysis ? '不保存' : '取消'}}</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-container">
+    <view class="camera-btn" bindtap="chooseImage">
+      <image src="../../static/gen/upload.png" mode="aspectFit"></image>
+    </view>
+    <input class="input" value="{{inputText}}" bindinput="onInput" placeholder="输入问题或拍照识别菜品" confirm-type="send" bindconfirm="sendMessage" />
+    <button class="send-btn" bindtap="sendMessage">发送</button>
+  </view>
+</view>

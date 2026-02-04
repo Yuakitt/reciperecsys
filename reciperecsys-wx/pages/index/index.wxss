@@ -1,0 +1,345 @@
+/* 容器 */
+.container {
+  background: #f5f7fa;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* 轮播图 */
+.header {
+  width: 100%;
+  height: 400rpx;
+  margin-bottom: 30rpx;
+}
+
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 标题区域 */
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0;
+  background: linear-gradient(135deg, #BAD399 0%, #9bc76d 100%);
+  margin: 0 30rpx 30rpx;
+  border-radius: 20rpx;
+}
+
+.title-icon {
+  font-size: 40rpx;
+  margin: 0 20rpx;
+}
+
+.title-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Tab切换 */
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  margin: 0 30rpx 30rpx;
+  border-radius: 50rpx;
+  padding: 10rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #BAD399 0%, #9bc76d 100%);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 内容区域 */
+.tab-content {
+  padding: 0 30rpx;
+}
+
+/* 菜品卡片 */
+.dish-card {
+  background: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: row;
+  position: relative;
+}
+
+/* 餐次标签 */
+.meal-type-badge {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 22rpx;
+  color: #fff;
+  font-weight: bold;
+  z-index: 10;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.2);
+}
+
+.meal-type-1 {
+  background: linear-gradient(135deg, #ffa726 0%, #fb8c00 100%);
+}
+
+.meal-type-2 {
+  background: linear-gradient(135deg, #42a5f5 0%, #1e88e5 100%);
+}
+
+.meal-type-3 {
+  background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+}
+
+.dish-image {
+  width: 280rpx;
+  height: 280rpx;
+  flex-shrink: 0;
+}
+
+.dish-info {
+  flex: 1;
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dish-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dish-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.dish-price {
+  font-size: 36rpx;
+  color: #ff6b6b;
+  font-weight: bold;
+  margin-right: 15rpx;
+}
+
+.dish-price-old {
+  font-size: 24rpx;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.dish-weight {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 15rpx;
+}
+
+.dish-calories {
+  font-size: 24rpx;
+  color: #ff9800;
+  margin-bottom: 15rpx;
+}
+
+.dish-stats {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 15rpx;
+}
+
+.stat-item {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 按钮区域 */
+.dish-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-detail {
+  flex: 1;
+  background: linear-gradient(135deg, #BAD399 0%, #9bc76d 100%);
+  color: #fff;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+}
+
+.btn-collect {
+  flex: 1;
+  background: #fff;
+  color: #4E8531;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  border: 2rpx solid #4E8531;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.icon-heart {
+  font-size: 28rpx;
+}
+
+
+/* 校园论坛区域 */
+.forum-section {
+  background: #fff;
+  margin: 30rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.header-icon {
+  font-size: 36rpx;
+  margin-right: 15rpx;
+}
+
+.header-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  color: #4E8531;
+}
+
+.more-text {
+  font-size: 26rpx;
+  margin-right: 10rpx;
+}
+
+.more-icon {
+  font-size: 28rpx;
+}
+
+.forum-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.forum-item {
+  background: #f5f7fa;
+  border-radius: 15rpx;
+  padding: 25rpx;
+  transition: all 0.3s;
+}
+
+.forum-item:active {
+  transform: scale(0.98);
+  background: #e8ecf1;
+}
+
+.forum-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.forum-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 20rpx;
+}
+
+.forum-badge {
+  padding: 5rpx 15rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  background: linear-gradient(135deg, #BAD399 0%, #9bc76d 100%);
+  color: #fff;
+}
+
+.forum-content {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin-bottom: 15rpx;
+}
+
+.forum-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.forum-author {
+  color: #4E8531;
+}
+
+.forum-time {
+  color: #999;
+}
+
+.forum-empty {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #999;
+  font-size: 26rpx;
+}

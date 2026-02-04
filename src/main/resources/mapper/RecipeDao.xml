@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.RecipeDao">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        a.id as id
+        ,a.recipe_name as recipeName
+        ,a.recipe_photo as recipePhoto
+        ,a.recipe_types as recipeTypes
+        ,a.recipe_num as recipeNum
+        ,a.zan_number as zanNumber
+        ,a.cai_number as caiNumber
+        ,a.recipe_content as recipeContent
+        ,a.recipe_delete as recipeDelete
+        ,a.insert_time as insertTime
+        ,a.create_time as createTime
+    </sql>
+    <select id="selectListView" parameterType="map" resultType="com.entity.view.RecipeView" >
+        SELECT
+        <include refid="Base_Column_List" />
+        <!-- 级联表的字段 -->
+
+        FROM recipe  a
+
+        <where>
+            <if test="params.ids != null">
+                and a.id in
+                <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                #{item}
+                </foreach>
+            </if>
+            <if test=" params.recipeName != '' and params.recipeName != null and params.recipeName != 'null' ">
+                and a.recipe_name like CONCAT('%',#{params.recipeName},'%')
+            </if>
+            <if test="params.recipeTypes != null and params.recipeTypes != ''">
+                and a.recipe_types = #{params.recipeTypes}
+            </if>
+            <if test="params.recipeNumStart != null and params.recipeNumStart != ''">
+                <![CDATA[  and a.recipe_num >= #{params.recipeNumStart}   ]]>
+            </if>
+            <if test="params.recipeNumEnd != null and params.recipeNumEnd != ''">
+                <![CDATA[  and a.recipe_num <= #{params.recipeNumEnd}   ]]>
+            </if>
+             <if test="params.recipeNum != null and params.recipeNum != ''">
+                and a.recipe_num = #{params.recipeNum}
+             </if>
+            <if test="params.zanNumberStart != null and params.zanNumberStart != ''">
+                <![CDATA[  and a.zan_number >= #{params.zanNumberStart}   ]]>
+            </if>
+            <if test="params.zanNumberEnd != null and params.zanNumberEnd != ''">
+                <![CDATA[  and a.zan_number <= #{params.zanNumberEnd}   ]]>
+            </if>
+             <if test="params.zanNumber != null and params.zanNumber != ''">
+                and a.zan_number = #{params.zanNumber}
+             </if>
+            <if test="params.caiNumberStart != null and params.caiNumberStart != ''">
+                <![CDATA[  and a.cai_number >= #{params.caiNumberStart}   ]]>
+            </if>
+            <if test="params.caiNumberEnd != null and params.caiNumberEnd != ''">
+                <![CDATA[  and a.cai_number <= #{params.caiNumberEnd}   ]]>
+            </if>
+             <if test="params.caiNumber != null and params.caiNumber != ''">
+                and a.cai_number = #{params.caiNumber}
+             </if>
+            <if test=" params.recipeContent != '' and params.recipeContent != null and params.recipeContent != 'null' ">
+                and a.recipe_content like CONCAT('%',#{params.recipeContent},'%')
+            </if>
+            <if test="params.recipeDeleteStart != null and params.recipeDeleteStart != ''">
+                <![CDATA[  and a.recipe_delete >= #{params.recipeDeleteStart}   ]]>
+            </if>
+            <if test="params.recipeDeleteEnd != null and params.recipeDeleteEnd != ''">
+                <![CDATA[  and a.recipe_delete <= #{params.recipeDeleteEnd}   ]]>
+            </if>
+             <if test="params.recipeDelete != null and params.recipeDelete != ''">
+                and a.recipe_delete = #{params.recipeDelete}
+             </if>
+            <if test=" params.insertTimeStart != '' and params.insertTimeStart != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.insert_time) >= UNIX_TIMESTAMP(#{params.insertTimeStart}) ]]>
+            </if>
+            <if test=" params.insertTimeEnd != '' and params.insertTimeEnd != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.insert_time) <= UNIX_TIMESTAMP(#{params.insertTimeEnd}) ]]>
+            </if>
+
+        </where>
+        order by a.${params.sort} ${params.order}
+    </select>
+
+</mapper>

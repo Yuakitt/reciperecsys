@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "自选菜详情",
+  "navigationBarBackgroundColor": "#4E8531",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f5f7fa"
+}

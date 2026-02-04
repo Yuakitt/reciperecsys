@@ -1,0 +1,123 @@
+{
+    "pages": [
+        "pages/login/login",
+        "pages/register/register",
+        "pages/forget/forget",
+        "pages/changepassword/changepassword",
+        "pages/center/center",
+        "pages/user-info/userinfo",
+        "pages/forum/forum-index",
+        "pages/forum/forum-detail",
+        "pages/forum/forum-my",
+        "pages/forum/forum-add-or-update",
+        "pages/usershealthdata/list",
+        "pages/usershealthdata/list2",
+        "pages/usershealthdata/add-or-update",
+        "pages/usershealthdata/detail",
+        "pages/healthtips/list",
+        "pages/healthtips/list2",
+        "pages/healthtips/add-or-update",
+        "pages/healthtips/detail",
+        "pages/dailyplan/list",
+        "pages/dailyplan/list2",
+        "pages/dailyplan/add-or-update",
+        "pages/dailyplan/detail",
+        "pages/recipe/list",
+        "pages/recipe/list2",
+        "pages/recipe/add-or-update",
+        "pages/recipe/detail",
+        "pages/recipeCollection/list",
+        "pages/recipeCollection/list2",
+        "pages/recipeCollection/add-or-update",
+        "pages/recipeCollection/detail",
+        "pages/recipeComment/list",
+        "pages/recipeComment/list2",
+        "pages/recipeComment/add-or-update",
+        "pages/recipeComment/detail",
+        "pages/news/list",
+        "pages/news/list2",
+        "pages/news/add-or-update",
+        "pages/news/detail",
+        "pages/medicine/list",
+        "pages/medicine/list2",
+        "pages/medicine/add-or-update",
+        "pages/medicine/detail",
+        "pages/users/list",
+        "pages/users/list2",
+        "pages/users/add-or-update",
+        "pages/users/detail",
+        "pages/sports/list",
+        "pages/sports/list2",
+        "pages/sports/add-or-update",
+        "pages/sports/detail",
+        "pages/sportsCollection/list",
+        "pages/sportsCollection/list2",
+        "pages/sportsCollection/add-or-update",
+        "pages/sportsCollection/detail",
+        "pages/sportsComment/list",
+        "pages/sportsComment/list2",
+        "pages/sportsComment/add-or-update",
+        "pages/sportsComment/detail",
+        "pages/index/index",
+        "pages/chat/chat",
+        "pages/dish/dish",
+        "pages/customDish/list",
+        "pages/customDish/detail",
+        "pages/customDishCollection/list"
+    ],
+    "subPackages": [],
+    "window": {
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "菜品识别小程序系统",
+        "navigationBarBackgroundColor": "#F8F8F8",
+        "backgroundColor": "#F8F8F8"
+    },
+    "tabBar": {
+        "color": "#FFFFFF",
+        "selectedColor": "#fff",
+        "borderStyle": "black",
+        "backgroundColor": "#BAD399",
+        "list": [
+            {
+                "pagePath": "pages/index/index",
+                "iconPath": "static/tabs/index.png",
+                "selectedIconPath": "static/tabs/index1.png",
+                "text": "首页"
+            },
+            {
+                "pagePath": "pages/recipe/list",
+                "iconPath": "static/tabs/type.png",
+                "selectedIconPath": "static/tabs/type1.png",
+                "text": "健康食谱"
+            },
+            {
+                "pagePath": "pages/customDish/list",
+                "iconPath": "static/tabs/order.png",
+                "selectedIconPath": "static/tabs/order1.png",
+                "text": "自选餐食谱"
+            },
+            {
+                "pagePath": "pages/chat/chat",
+                "iconPath": "static/tabs/icon3.png",
+                "selectedIconPath": "static/tabs/icon3_act.png",
+                "text": "智能助手"
+            },
+            {
+                "pagePath": "pages/center/center",
+                "iconPath": "static/tabs/mine.png",
+                "selectedIconPath": "static/tabs/mine1.png",
+                "text": "我的"
+            }
+        ]
+    },
+    "permission": {
+        "scope.userLocation": {
+            "desc": "小程序将使用定位功能"
+        }
+    },
+    "requiredPrivateInfos": [
+        "getLocation",
+        "chooseLocation"
+    ],
+    "usingComponents": {}
+}

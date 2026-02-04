@@ -1,0 +1,83 @@
+<view class="container">
+  <!-- 菜品图片 -->
+  <view class="dish-header">
+    <image class="dish-image" mode="aspectFill" src="{{baseUrl+dish.dishPhoto}}"></image>
+    <view class="dish-overlay">
+      <view class="dish-title">{{dish.dishName}}</view>
+    </view>
+  </view>
+
+  <!-- 菜品信息卡片 -->
+  <view class="info-card">
+    <view class="info-row">
+      <view class="info-item">
+        <text class="info-label">价格</text>
+        <text class="info-value price">¥{{dish.dishPrice}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">克重</text>
+        <text class="info-value">{{dish.dishWeight}}g</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">热量</text>
+        <text class="info-value">{{dish.dishCalories}}卡</text>
+      </view>
+    </view>
+    
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-icon">❤️</text>
+        <text class="stat-text">{{dish.collectionNumber || 0}} 收藏</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-icon">👁️</text>
+        <text class="stat-text">{{dish.clickNumber || 0}} 浏览</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜品详情 -->
+  <view class="detail-card">
+    <view class="card-title">
+      <text class="title-icon">📝</text>
+      <text class="title-text">菜品详情</text>
+    </view>
+    <view class="detail-content">
+      <rich-text nodes="{{dish.dishContent || '暂无详情介绍'}}"></rich-text>
+    </view>
+  </view>
+
+  <!-- 营养成分 -->
+  <view class="nutrition-card">
+    <view class="card-title">
+      <text class="title-icon">🥗</text>
+      <text class="title-text">营养信息</text>
+    </view>
+    <view class="nutrition-grid">
+      <view class="nutrition-item">
+        <text class="nutrition-label">热量</text>
+        <text class="nutrition-value">{{dish.dishCalories}}卡</text>
+      </view>
+      <view class="nutrition-item">
+        <text class="nutrition-label">份量</text>
+        <text class="nutrition-value">{{dish.dishWeight}}g</text>
+      </view>
+      <view class="nutrition-item">
+        <text class="nutrition-label">单价</text>
+        <text class="nutrition-value">¥{{dish.dishPrice}}</text>
+      </view>
+      <view class="nutrition-item">
+        <text class="nutrition-label">性价比</text>
+        <text class="nutrition-value">{{costPerformance}}g/元</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="btn-collect-full {{isCollected ? 'collected' : ''}}" bindtap="toggleCollect">
+      <text class="btn-icon">{{isCollected ? '❤️' : '🤍'}}</text>
+      <text class="btn-text">{{isCollected ? '已收藏' : '收藏'}}</text>
+    </view>
+  </view>
+</view>

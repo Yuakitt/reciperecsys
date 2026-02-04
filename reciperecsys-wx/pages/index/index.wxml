@@ -1,0 +1,186 @@
+<view class="container">
+  <!-- 轮播图 -->
+  <view class="header">
+    <swiper class="swiper" indicator-dots="{{true}}" autoplay="{{true}}" circular="{{true}}" interval="{{5000}}">
+      <block wx:for="{{swiperList}}" wx:key="index">
+        <swiper-item>
+          <image class="swiper-image" mode="aspectFill" src="{{baseUrl+item.img}}"></image>
+        </swiper-item>
+      </block>
+    </swiper>
+  </view>
+
+  <!-- 今日推荐菜谱标题 -->
+  <view class="section-title">
+    <view class="title-icon">✨</view>
+    <text class="title-text">今日推荐菜谱</text>
+    <view class="title-icon">✨</view>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tabs">
+    <view class="tab-item {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">
+      <text>今日推荐</text>
+    </view>
+    <view class="tab-item {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">
+      <text>热门菜品</text>
+    </view>
+    <view class="tab-item {{currentTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">
+      <text>营养搭配</text>
+    </view>
+  </view>
+
+  <!-- 今日推荐内容 -->
+  <view class="tab-content" wx:if="{{currentTab === 0}}">
+    <!-- 调试信息 -->
+    <!-- <view style="background: #fff3cd; padding: 20rpx; margin: 20rpx;">
+      <text>调试：今日推荐数量 = {{todayRecipes.length}}</text>
+    </view> -->
+    
+    <view class="daily-recommend" wx:if="{{todayRecipes.length > 0}}">
+      <block wx:for="{{todayRecipes}}" wx:key="id">
+        <view class="dish-card">
+          <image class="dish-image" mode="aspectFill" src="{{baseUrl+item.recipePhoto}}"></image>
+          <!-- 餐次标签 -->
+          <view class="meal-type-badge meal-type-{{item.recipeTypes}}">
+            {{item.recipeTypes === 1 ? '早餐' : item.recipeTypes === 2 ? '午餐' : '晚餐'}}
+          </view>
+          <view class="dish-info">
+            <view class="dish-name">{{item.recipeName}}</view>
+            <view class="dish-meta">
+              <text class="dish-price">¥{{item.recipePrice || item.recipeNum/100 || 5.00}}</text>
+              <text class="dish-calories">🔥 {{item.recipeNum}}卡</text>
+            </view>
+            <view class="dish-actions">
+              <view class="btn-detail" bindtap="viewDetail" data-id="{{item.id}}" data-type="recipe">查看详情</view>
+              <view class="btn-collect" bindtap="collectItem" data-id="{{item.id}}" data-type="recipe">
+                <text class="icon-heart">🤍</text>
+                <text>收藏</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <!-- 空状态 -->
+    <view wx:else style="text-align: center; padding: 100rpx 20rpx; color: #999;">
+      <text>暂无今日推荐\n正在加载数据...</text>
+    </view>
+  </view>
+
+  <!-- 热门菜品内容 -->
+  <view class="tab-content" wx:if="{{currentTab === 1}}">
+    <!-- 调试信息 -->
+    <!-- <view style="background: #fff3cd; padding: 20rpx; margin: 20rpx;">
+      <text>调试：热门菜品数量 = {{hotRecipes.length}}</text>
+    </view>
+     -->
+    <view class="hot-dishes" wx:if="{{hotRecipes.length > 0}}">
+      <block wx:for="{{hotRecipes}}" wx:key="id">
+        <view class="dish-card">
+          <image class="dish-image" mode="aspectFill" src="{{baseUrl+item.recipePhoto}}"></image>
+          <view class="dish-info">
+            <view class="dish-name">{{item.recipeName}}</view>
+            <view class="dish-meta">
+              <text class="dish-price">¥{{item.recipePrice || item.recipeNum/100 || 5.00}}</text>
+              <text class="dish-calories">🔥 {{item.recipeNum}}卡</text>
+            </view>
+            <view class="dish-stats">
+              <text class="stat-item">👍 {{item.zanNumber || 0}}</text>
+              <text class="stat-item">👁️ {{item.clickNumber || 0}}</text>
+            </view>
+            <view class="dish-actions">
+              <view class="btn-detail" bindtap="viewDetail" data-id="{{item.id}}" data-type="recipe">查看详情</view>
+              <view class="btn-collect" bindtap="collectItem" data-id="{{item.id}}" data-type="recipe">
+                <text class="icon-heart">🤍</text>
+                <text>收藏</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <!-- 空状态 -->
+    <view wx:else style="text-align: center; padding: 100rpx 20rpx; color: #999;">
+      <text>暂无热门菜品\n正在加载数据...</text>
+    </view>
+  </view>
+
+  <!-- 营养搭配内容(自选菜) -->
+  <view class="tab-content" wx:if="{{currentTab === 2}}">
+    <!-- 调试信息 -->
+    <!-- <view style="background: #fff3cd; padding: 20rpx; margin: 20rpx;">
+      <text>调试：自选菜数量 = {{customDishes.length}}</text>
+    </view> -->
+    
+    <view class="nutrition-dishes" wx:if="{{customDishes.length > 0}}">
+      <block wx:for="{{customDishes}}" wx:key="id">
+        <view class="dish-card">
+          <image class="dish-image" mode="aspectFill" src="{{baseUrl+item.dishPhoto}}"></image>
+          <view class="dish-info">
+            <view class="dish-name">{{item.dishName}}</view>
+            <view class="dish-meta">
+              <text class="dish-price">¥{{item.dishPrice}}</text>
+              <text class="dish-weight">{{item.dishWeight}}g</text>
+            </view>
+            <view class="dish-calories">
+              <text>🔥 {{item.dishCalories}}卡</text>
+            </view>
+            <view class="dish-actions">
+              <view class="btn-detail" bindtap="viewDetail" data-id="{{item.id}}" data-type="custom">查看详情</view>
+              <view class="btn-collect" bindtap="collectItem" data-id="{{item.id}}" data-type="custom">
+                <text class="icon-heart">{{item.isCollected ? '❤️' : '🤍'}}</text>
+                <text>收藏</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <!-- 空状态 -->
+    <view wx:else style="text-align: center; padding: 100rpx 20rpx; color: #999;">
+      <text>暂无营养搭配\n正在加载数据...</text>
+    </view>
+  </view>
+
+  <!-- 校园论坛区域 -->
+  <view class="forum-section">
+    <view class="section-header">
+      <view class="header-left">
+        <text class="header-icon">💬</text>
+        <text class="header-title">校园论坛</text>
+      </view>
+      <view class="header-right" bindtap="goToForum">
+        <text class="more-text">查看更多</text>
+        <text class="more-icon">→</text>
+      </view>
+    </view>
+    
+    <view class="forum-list" wx:if="{{forumList.length > 0}}">
+      <block wx:for="{{forumList}}" wx:key="id">
+        <view class="forum-item" bindtap="viewForumDetail" data-id="{{item.id}}">
+          <view class="forum-header">
+            <view class="forum-title">{{item.forumName}}</view>
+            <view class="forum-badge">
+              {{item.usersId ? '用户' : '管理员'}}
+            </view>
+          </view>
+          <view class="forum-content">{{item.forumContent}}</view>
+          <view class="forum-footer">
+            <text class="forum-author">
+              {{item.usersId ? item.usersName : '管理员'}}
+            </text>
+            <text class="forum-time">{{item.insertTime}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <view class="forum-empty" wx:else>
+      <text>暂无论坛内容</text>
+    </view>
+  </view>
+</view>

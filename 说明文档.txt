@@ -1,0 +1,10 @@
+
+
+后台登录页面
+http://localhost:8080/reciperecsys/admin/dist/index.html
+
+管理员				账户:admin 		密码：admin
+用户				账户:1 		密码：1
+用户				账户:2 		密码：1
+用户				账户:3 		密码：1
+

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.CustomDishRecipeDao">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        a.id as id,
+        a.dish_name as dishName,
+        a.dish_photo as dishPhoto,
+        a.dish_weight as dishWeight,
+        a.dish_price as dishPrice,
+        a.dish_calories as dishCalories,
+        a.collection_number as collectionNumber,
+        a.click_number as clickNumber,
+        a.dish_content as dishContent,
+        a.dish_delete as dishDelete,
+        a.insert_time as insertTime,
+        a.create_time as createTime
+    </sql>
+
+    <select id="selectListView" parameterType="map" resultType="com.entity.CustomDishRecipeEntity">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM custom_dish_recipe a
+        <where>
+            1=1
+            <if test="params.ids != null">
+                and a.id in
+                <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="params.dishName != null and params.dishName != ''">
+                and a.dish_name like CONCAT('%',#{params.dishName},'%')
+            </if>
+            <if test="params.dishWeightStart != null and params.dishWeightStart != ''">
+                <![CDATA[  and a.dish_weight >= #{params.dishWeightStart}   ]]>
+            </if>
+            <if test="params.dishWeightEnd != null and params.dishWeightEnd != ''">
+                <![CDATA[  and a.dish_weight <= #{params.dishWeightEnd}   ]]>
+            </if>
+            <if test="params.dishPriceStart != null and params.dishPriceStart != ''">
+                <![CDATA[  and a.dish_price >= #{params.dishPriceStart}   ]]>
+            </if>
+            <if test="params.dishPriceEnd != null and params.dishPriceEnd != ''">
+                <![CDATA[  and a.dish_price <= #{params.dishPriceEnd}   ]]>
+            </if>
+            <if test="params.dishCaloriesStart != null and params.dishCaloriesStart != ''">
+                <![CDATA[  and a.dish_calories >= #{params.dishCaloriesStart}   ]]>
+            </if>
+            <if test="params.dishCaloriesEnd != null and params.dishCaloriesEnd != ''">
+                <![CDATA[  and a.dish_calories <= #{params.dishCaloriesEnd}   ]]>
+            </if>
+            <if test="params.dishDeleteStart != null and params.dishDeleteStart != ''">
+                <![CDATA[  and a.dish_delete >= #{params.dishDeleteStart}   ]]>
+            </if>
+            <if test="params.dishDeleteEnd != null and params.dishDeleteEnd != ''">
+                <![CDATA[  and a.dish_delete <= #{params.dishDeleteEnd}   ]]>
+            </if>
+        </where>
+        <if test="params.sort != null and params.sort != '' and params.order != null and params.order != ''">
+            order by a.${params.sort} ${params.order}
+        </if>
+    </select>
+
+</mapper>

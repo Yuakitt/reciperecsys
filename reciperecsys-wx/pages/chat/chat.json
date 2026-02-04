@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "enablePullDownRefresh": false,
+  "onReachBottomDistance": 50,
+  "navigationBarTitleText": "智能助手"
+}

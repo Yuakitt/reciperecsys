@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.ForumDao">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        a.id as id
+        ,a.forum_name as forumName
+        ,a.users_id as usersId
+        ,a.admin_id as adminId
+        ,a.forum_content as forumContent
+        ,a.super_ids as superIds
+        ,a.forum_state_types as forumStateTypes
+        ,a.insert_time as insertTime
+        ,a.update_time as updateTime
+        ,a.create_time as createTime
+    </sql>
+    <select id="selectListView" parameterType="map" resultType="com.entity.view.ForumView" >
+        SELECT
+        <include refid="Base_Column_List" />
+        <!-- 级联表的字段 -->
+        ,users.users_name as usersName
+        ,users.users_photo as usersPhoto
+        ,users.users_id_number as usersIdNumber
+        ,users.users_phone as usersPhone
+        ,users.users_email as usersEmail
+        ,users.users_delete as usersDelete
+        ,admin.username as uusername
+        ,admin.password as upassword
+        ,admin.role as urole
+        ,admin.addtime as uaddtime
+
+        FROM forum  a
+        left JOIN users users ON a.users_id = users.id
+        left JOIN admin admin ON a.admin_id = admin.id
+
+        <where>
+            <if test="params.ids != null">
+                and a.id in
+                <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                #{item}
+                </foreach>
+            </if>
+            <if test=" params.forumName != '' and params.forumName != null and params.forumName != 'null' ">
+                and a.forum_name like CONCAT('%',#{params.forumName},'%')
+            </if>
+            <if test="params.usersId != null and params.usersId != ''">
+                and (
+                    a.users_id = #{params.usersId}
+                )
+            </if>
+            <if test="params.adminId != null and params.adminId != ''">
+                and (
+                    a.admin_id = #{params.adminId}
+                )
+            </if>
+            <if test=" params.forumContent != '' and params.forumContent != null and params.forumContent != 'null' ">
+                and a.forum_content like CONCAT('%',#{params.forumContent},'%')
+            </if>
+            <if test="params.superIdsStart != null and params.superIdsStart != ''">
+                <![CDATA[  and a.super_ids >= #{params.superIdsStart}   ]]>
+            </if>
+            <if test="params.superIdsEnd != null and params.superIdsEnd != ''">
+                <![CDATA[  and a.super_ids <= #{params.superIdsEnd}   ]]>
+            </if>
+             <if test="params.superIds != null and params.superIds != ''">
+                and a.super_ids = #{params.superIds}
+             </if>
+            <if test="params.forumStateTypes != null and params.forumStateTypes != ''">
+                and a.forum_state_types = #{params.forumStateTypes}
+            </if>
+            <if test=" params.insertTimeStart != '' and params.insertTimeStart != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.insert_time) >= UNIX_TIMESTAMP(#{params.insertTimeStart}) ]]>
+            </if>
+            <if test=" params.insertTimeEnd != '' and params.insertTimeEnd != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.insert_time) <= UNIX_TIMESTAMP(#{params.insertTimeEnd}) ]]>
+            </if>
+            <if test=" params.updateTimeStart != '' and params.updateTimeStart != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.update_time) >= UNIX_TIMESTAMP(#{params.updateTimeStart}) ]]>
+            </if>
+            <if test=" params.updateTimeEnd != '' and params.updateTimeEnd != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.update_time) <= UNIX_TIMESTAMP(#{params.updateTimeEnd}) ]]>
+            </if>
+
+                <!-- 判断用户的id不为空 -->
+            <if test=" params.usersIdNotNull != '' and params.usersIdNotNull != null and params.usersIdNotNull != 'null' ">
+                and a.users_id IS NOT NULL
+            </if>
+            <if test=" params.usersName != '' and params.usersName != null and params.usersName != 'null' ">
+                and users.users_name like CONCAT('%',#{params.usersName},'%')
+            </if>
+            <if test=" params.usersIdNumber != '' and params.usersIdNumber != null and params.usersIdNumber != 'null' ">
+                and users.users_id_number like CONCAT('%',#{params.usersIdNumber},'%')
+            </if>
+            <if test=" params.usersPhone != '' and params.usersPhone != null and params.usersPhone != 'null' ">
+                and users.users_phone like CONCAT('%',#{params.usersPhone},'%')
+            </if>
+            <if test=" params.usersEmail != '' and params.usersEmail != null and params.usersEmail != 'null' ">
+                and users.users_email like CONCAT('%',#{params.usersEmail},'%')
+            </if>
+            <if test="params.usersDeleteStart != null  and params.usersDeleteStart != '' ">
+                <![CDATA[  and users.users_delete >= #{params.usersDeleteStart}   ]]>
+            </if>
+            <if test="params.usersDeleteEnd != null  and params.usersDeleteEnd != '' ">
+                <![CDATA[  and users.users_delete <= #{params.usersDeleteEnd}   ]]>
+            </if>
+            <if test="params.usersDelete != null  and params.usersDelete != '' ">
+                and users.users_delete = #{params.usersDelete}
+            </if>
+                <!-- 判断管理员的id不为空 -->
+            <if test=" params.adminIdNotNull != '' and params.adminIdNotNull != null and params.adminIdNotNull != 'null' ">
+                and a.admin_id IS NOT NULL
+            </if>
+            <if test=" params.username != '' and params.username != null and params.username != 'null' ">
+                and admin.username like CONCAT('%',#{params.username},'%')
+            </if>
+            <if test=" params.password != '' and params.password != null and params.password != 'null' ">
+                and admin.password like CONCAT('%',#{params.password},'%')
+            </if>
+            <if test=" params.role != '' and params.role != null and params.role != 'null' ">
+                and admin.role like CONCAT('%',#{params.role},'%')
+            </if>
+            <if test=" params.addtimeStart != '' and params.addtimeStart != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(admin.addtime) >= UNIX_TIMESTAMP(#{params.addtimeStart}) ]]>
+            </if>
+            <if test=" params.addtimeEnd != '' and params.addtimeEnd != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(admin.addtime) <= UNIX_TIMESTAMP(#{params.addtimeEnd}) ]]>
+            </if>
+        </where>
+        order by a.${params.sort} ${params.order}
+    </select>
+
+</mapper>

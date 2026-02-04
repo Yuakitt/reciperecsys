@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.DailyplanDao">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        a.id as id
+        ,a.users_id as usersId
+        ,a.dailyplan_name as dailyplanName
+        ,a.yinshi_text as yinshiText
+        ,a.sports_text as sportsText
+        ,a.medicine_text as medicineText
+        ,a.dailyplan_content as dailyplanContent
+        ,a.dailyplan_time as dailyplanTime
+        ,a.dailyplan_delete as dailyplanDelete
+        ,a.insert_time as insertTime
+        ,a.create_time as createTime
+    </sql>
+    <select id="selectListView" parameterType="map" resultType="com.entity.view.DailyplanView" >
+        SELECT
+        <include refid="Base_Column_List" />
+        <!-- 级联表的字段 -->
+        ,users.users_name as usersName
+        ,users.users_photo as usersPhoto
+        ,users.users_id_number as usersIdNumber
+        ,users.users_phone as usersPhone
+        ,users.users_email as usersEmail
+        ,users.users_delete as usersDelete
+
+        FROM dailyplan  a
+        left JOIN users users ON a.users_id = users.id
+
+        <where>
+            <if test="params.ids != null">
+                and a.id in
+                <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                #{item}
+                </foreach>
+            </if>
+            <if test="params.usersId != null and params.usersId != ''">
+                and (
+                    a.users_id = #{params.usersId}
+                )
+            </if>
+            <if test=" params.dailyplanName != '' and params.dailyplanName != null and params.dailyplanName != 'null' ">
+                and a.dailyplan_name like CONCAT('%',#{params.dailyplanName},'%')
+            </if>
+            <if test=" params.yinshiText != '' and params.yinshiText != null and params.yinshiText != 'null' ">
+                and a.yinshi_text like CONCAT('%',#{params.yinshiText},'%')
+            </if>
+            <if test=" params.sportsText != '' and params.sportsText != null and params.sportsText != 'null' ">
+                and a.sports_text like CONCAT('%',#{params.sportsText},'%')
+            </if>
+            <if test=" params.medicineText != '' and params.medicineText != null and params.medicineText != 'null' ">
+                and a.medicine_text like CONCAT('%',#{params.medicineText},'%')
+            </if>
+            <if test=" params.dailyplanContent != '' and params.dailyplanContent != null and params.dailyplanContent != 'null' ">
+                and a.dailyplan_content like CONCAT('%',#{params.dailyplanContent},'%')
+            </if>
+            <if test=" params.dailyplanTimeStart != '' and params.dailyplanTimeStart != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.dailyplan_time) >= UNIX_TIMESTAMP(#{params.dailyplanTimeStart}) ]]>
+            </if>
+            <if test=" params.dailyplanTimeEnd != '' and params.dailyplanTimeEnd != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.dailyplan_time) <= UNIX_TIMESTAMP(#{params.dailyplanTimeEnd}) ]]>
+            </if>
+            <if test="params.dailyplanDeleteStart != null and params.dailyplanDeleteStart != ''">
+                <![CDATA[  and a.dailyplan_delete >= #{params.dailyplanDeleteStart}   ]]>
+            </if>
+            <if test="params.dailyplanDeleteEnd != null and params.dailyplanDeleteEnd != ''">
+                <![CDATA[  and a.dailyplan_delete <= #{params.dailyplanDeleteEnd}   ]]>
+            </if>
+             <if test="params.dailyplanDelete != null and params.dailyplanDelete != ''">
+                and a.dailyplan_delete = #{params.dailyplanDelete}
+             </if>
+            <if test=" params.insertTimeStart != '' and params.insertTimeStart != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.insert_time) >= UNIX_TIMESTAMP(#{params.insertTimeStart}) ]]>
+            </if>
+            <if test=" params.insertTimeEnd != '' and params.insertTimeEnd != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.insert_time) <= UNIX_TIMESTAMP(#{params.insertTimeEnd}) ]]>
+            </if>
+
+                <!-- 判断用户的id不为空 -->
+            <if test=" params.usersIdNotNull != '' and params.usersIdNotNull != null and params.usersIdNotNull != 'null' ">
+                and a.users_id IS NOT NULL
+            </if>
+            <if test=" params.usersName != '' and params.usersName != null and params.usersName != 'null' ">
+                and users.users_name like CONCAT('%',#{params.usersName},'%')
+            </if>
+            <if test=" params.usersIdNumber != '' and params.usersIdNumber != null and params.usersIdNumber != 'null' ">
+                and users.users_id_number like CONCAT('%',#{params.usersIdNumber},'%')
+            </if>
+            <if test=" params.usersPhone != '' and params.usersPhone != null and params.usersPhone != 'null' ">
+                and users.users_phone like CONCAT('%',#{params.usersPhone},'%')
+            </if>
+            <if test=" params.usersEmail != '' and params.usersEmail != null and params.usersEmail != 'null' ">
+                and users.users_email like CONCAT('%',#{params.usersEmail},'%')
+            </if>
+            <if test="params.usersDeleteStart != null  and params.usersDeleteStart != '' ">
+                <![CDATA[  and users.users_delete >= #{params.usersDeleteStart}   ]]>
+            </if>
+            <if test="params.usersDeleteEnd != null  and params.usersDeleteEnd != '' ">
+                <![CDATA[  and users.users_delete <= #{params.usersDeleteEnd}   ]]>
+            </if>
+            <if test="params.usersDelete != null  and params.usersDelete != '' ">
+                and users.users_delete = #{params.usersDelete}
+            </if>
+        </where>
+        order by a.${params.sort} ${params.order}
+    </select>
+
+</mapper>

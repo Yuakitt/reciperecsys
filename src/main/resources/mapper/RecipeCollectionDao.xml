@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.RecipeCollectionDao">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        a.id as id
+        ,a.recipe_id as recipeId
+        ,a.users_id as usersId
+        ,a.recipe_collection_types as recipeCollectionTypes
+        ,a.insert_time as insertTime
+        ,a.create_time as createTime
+    </sql>
+    <select id="selectListView" parameterType="map" resultType="com.entity.view.RecipeCollectionView" >
+        SELECT
+        <include refid="Base_Column_List" />
+        <!-- 级联表的字段 -->
+        ,recipe.recipe_name as recipeName
+        ,recipe.recipe_photo as recipePhoto
+        ,recipe.recipe_types as recipeTypes
+        ,recipe.recipe_num as recipeNum
+        ,recipe.zan_number as zanNumber
+        ,recipe.cai_number as caiNumber
+        ,recipe.recipe_content as recipeContent
+        ,recipe.recipe_delete as recipeDelete
+        ,users.users_name as usersName
+        ,users.users_photo as usersPhoto
+        ,users.users_id_number as usersIdNumber
+        ,users.users_phone as usersPhone
+        ,users.users_email as usersEmail
+        ,users.users_delete as usersDelete
+
+        FROM recipe_collection  a
+        left JOIN recipe recipe ON a.recipe_id = recipe.id
+        left JOIN users users ON a.users_id = users.id
+
+        <where>
+            <if test="params.ids != null">
+                and a.id in
+                <foreach item="item" index="index" collection="params.ids" open="(" separator="," close=")">
+                #{item}
+                </foreach>
+            </if>
+            <if test="params.recipeId != null and params.recipeId != ''">
+                and (
+                    a.recipe_id = #{params.recipeId}
+                )
+            </if>
+            <if test="params.usersId != null and params.usersId != ''">
+                and (
+                    a.users_id = #{params.usersId}
+                )
+            </if>
+            <if test="params.recipeCollectionTypes != null and params.recipeCollectionTypes != ''">
+                and a.recipe_collection_types = #{params.recipeCollectionTypes}
+            </if>
+            <if test=" params.insertTimeStart != '' and params.insertTimeStart != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.insert_time) >= UNIX_TIMESTAMP(#{params.insertTimeStart}) ]]>
+            </if>
+            <if test=" params.insertTimeEnd != '' and params.insertTimeEnd != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(a.insert_time) <= UNIX_TIMESTAMP(#{params.insertTimeEnd}) ]]>
+            </if>
+
+                <!-- 判断健康食谱的id不为空 -->
+            <if test=" params.recipeIdNotNull != '' and params.recipeIdNotNull != null and params.recipeIdNotNull != 'null' ">
+                and a.recipe_id IS NOT NULL
+            </if>
+            <if test=" params.recipeName != '' and params.recipeName != null and params.recipeName != 'null' ">
+                and recipe.recipe_name like CONCAT('%',#{params.recipeName},'%')
+            </if>
+            <if test="params.recipeTypes != null  and params.recipeTypes != ''">
+                and recipe.recipe_types = #{params.recipeTypes}
+            </if>
+
+            <if test="params.recipeNumStart != null  and params.recipeNumStart != '' ">
+                <![CDATA[  and recipe.recipe_num >= #{params.recipeNumStart}   ]]>
+            </if>
+            <if test="params.recipeNumEnd != null  and params.recipeNumEnd != '' ">
+                <![CDATA[  and recipe.recipe_num <= #{params.recipeNumEnd}   ]]>
+            </if>
+            <if test="params.recipeNum != null  and params.recipeNum != '' ">
+                and recipe.recipe_num = #{params.recipeNum}
+            </if>
+            <if test="params.zanNumberStart != null  and params.zanNumberStart != '' ">
+                <![CDATA[  and recipe.zan_number >= #{params.zanNumberStart}   ]]>
+            </if>
+            <if test="params.zanNumberEnd != null  and params.zanNumberEnd != '' ">
+                <![CDATA[  and recipe.zan_number <= #{params.zanNumberEnd}   ]]>
+            </if>
+            <if test="params.zanNumber != null  and params.zanNumber != '' ">
+                and recipe.zan_number = #{params.zanNumber}
+            </if>
+            <if test="params.caiNumberStart != null  and params.caiNumberStart != '' ">
+                <![CDATA[  and recipe.cai_number >= #{params.caiNumberStart}   ]]>
+            </if>
+            <if test="params.caiNumberEnd != null  and params.caiNumberEnd != '' ">
+                <![CDATA[  and recipe.cai_number <= #{params.caiNumberEnd}   ]]>
+            </if>
+            <if test="params.caiNumber != null  and params.caiNumber != '' ">
+                and recipe.cai_number = #{params.caiNumber}
+            </if>
+            <if test=" params.recipeContent != '' and params.recipeContent != null and params.recipeContent != 'null' ">
+                and recipe.recipe_content like CONCAT('%',#{params.recipeContent},'%')
+            </if>
+            <if test="params.recipeDeleteStart != null  and params.recipeDeleteStart != '' ">
+                <![CDATA[  and recipe.recipe_delete >= #{params.recipeDeleteStart}   ]]>
+            </if>
+            <if test="params.recipeDeleteEnd != null  and params.recipeDeleteEnd != '' ">
+                <![CDATA[  and recipe.recipe_delete <= #{params.recipeDeleteEnd}   ]]>
+            </if>
+            <if test="params.recipeDelete != null  and params.recipeDelete != '' ">
+                and recipe.recipe_delete = #{params.recipeDelete}
+            </if>
+            <if test=" params.insertTimeStart != '' and params.insertTimeStart != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(recipe.insert_time) >= UNIX_TIMESTAMP(#{params.insertTimeStart}) ]]>
+            </if>
+            <if test=" params.insertTimeEnd != '' and params.insertTimeEnd != null ">
+                <![CDATA[  and UNIX_TIMESTAMP(recipe.insert_time) <= UNIX_TIMESTAMP(#{params.insertTimeEnd}) ]]>
+            </if>
+                <!-- 判断用户的id不为空 -->
+            <if test=" params.usersIdNotNull != '' and params.usersIdNotNull != null and params.usersIdNotNull != 'null' ">
+                and a.users_id IS NOT NULL
+            </if>
+            <if test=" params.usersName != '' and params.usersName != null and params.usersName != 'null' ">
+                and users.users_name like CONCAT('%',#{params.usersName},'%')
+            </if>
+            <if test=" params.usersIdNumber != '' and params.usersIdNumber != null and params.usersIdNumber != 'null' ">
+                and users.users_id_number like CONCAT('%',#{params.usersIdNumber},'%')
+            </if>
+            <if test=" params.usersPhone != '' and params.usersPhone != null and params.usersPhone != 'null' ">
+                and users.users_phone like CONCAT('%',#{params.usersPhone},'%')
+            </if>
+            <if test=" params.usersEmail != '' and params.usersEmail != null and params.usersEmail != 'null' ">
+                and users.users_email like CONCAT('%',#{params.usersEmail},'%')
+            </if>
+            <if test="params.usersDeleteStart != null  and params.usersDeleteStart != '' ">
+                <![CDATA[  and users.users_delete >= #{params.usersDeleteStart}   ]]>
+            </if>
+            <if test="params.usersDeleteEnd != null  and params.usersDeleteEnd != '' ">
+                <![CDATA[  and users.users_delete <= #{params.usersDeleteEnd}   ]]>
+            </if>
+            <if test="params.usersDelete != null  and params.usersDelete != '' ">
+                and users.users_delete = #{params.usersDelete}
+            </if>
+        </where>
+        order by a.${params.sort} ${params.order}
+    </select>
+
+</mapper>
